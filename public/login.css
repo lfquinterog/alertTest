@@ -1,0 +1,359 @@
+  .brand { /*Upper text for the initial form*/
+	  font-weight: bold;
+    text-align: center;
+	  color: #646262; /*5B5B56d*/
+    padding: 1% 0;
+    font-size: 19px;
+    letter-spacing: 1.5px;
+    transition: color 0.4s ease-out;/*css property you want add effect to and time. Slow start*/
+    
+  }
+  .brand:hover{
+    color: #81B43C; /*#E7EFF3 */
+    transition: color 0.4s ease-in; /*slow end*/
+  }
+  
+  .page-wrapper {
+    display: block; /*	Displays an element as a block-level flex container*/
+     /*The flex-direction property defines in which direction   flex-direction: column;
+  the container wants to stack the flex items.*/
+    padding: 1%;
+    height: 98vh; /*100% of the viewport high */
+  }
+
+  .user-form {/*Form for joining the chat*/
+   /* color: white;*/
+    padding: 3vh;
+    min-width: 20vw;
+    max-width: 28vw;
+    margin: auto;
+  }
+
+  #userFormArea{  /*It was .card, but affects the modal cards too*/
+    margin: auto;
+    margin-top: 14vh !important;
+    min-width: 20vw;
+    max-width: 28vw;
+  }
+  html {
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+  }
+  *, *:before, *:after {
+    -webkit-box-sizing: inherit;
+    -moz-box-sizing: inherit;
+    box-sizing: inherit;
+  }
+  
+
+  body {
+    background: linear-gradient( /*Left to rigth from first color to second color */
+      to right,
+      #ffffff, /*White*/
+      #f6f6f6 /*To gray*/
+    );
+	  font-family: Calibri, sans-serif;	
+    color: #080707; /*Black*/
+  }
+  
+    .c-form-input { /*input type=text for joining chat*/
+    background: white;
+    border-radius: 0;
+    border-color: #9fc963;
+  }
+  .c-form-input:focus {/*Borders turn blue by default when selected*/
+    background: white;
+    border-color: #9fc963;
+  }
+  .c-form-input::placeholder { /* Chrome, Firefox, Opera, Safari 10.1+ */
+  font-family: Calibri, sans-serif;
+  opacity: 1; /* Firefox */
+}
+
+.c-form-input:-ms-input-placeholder { /* Internet Explorer 10-11 */
+  font-family: Calibri, sans-serif;
+}
+
+.c-form-input::-ms-input-placeholder { /* Microsoft Edge */
+  font-family: Calibri, sans-serif;
+}
+  
+ .enter-chat {/*Login button*/
+  font-weight: bold;
+  background-color: #9fc963;
+  border: 1px solid #9fc963 !important;
+  color:#ffffff;
+  font-size:1.1em;
+  /*border:0; */
+  cursor: pointer;
+  width: 100%;
+
+ }
+  .enter-chat:visited{
+	 background-color: #9fc963;
+	 border: 1px solid #9fc963 !important;
+	 color: #ffffff;
+ }	
+  .enter-chat:focus {
+	 background-color: #9fc963;
+	  border: 1px solid #9fc963 !important;
+	 color: #ffffff;
+ }
+ .enter-chat:hover {
+	 background-color: #ffffff;
+	 border: 1px solid #ffffff !important;
+	 color: #9fc963;
+ }	 
+  .enter-chat:active {
+	 background-color: #ffffff !important;
+	 border: 1px solid #ffffff !important;
+	 color: #9fc963 !important;
+ }	
+ 
+  #initialArea { /*Containing vertical nav-pills*/
+    display: none;
+     /*Same as flex-grow: 1, which specifies how much the item will grow relative to   flex: 1;
+	the rest of the flexible items inside the same container.*/
+  }
+ 
+    
+  .aside-bar { /*contains the well for the list of user connected*/
+    background: #ffffff;
+    padding: 0;
+  }
+  .list-item { /*item of list for logged users*/
+    border: 1px solid #646262;/*border-bottom: 1px solid black*/
+    background: #f6f6f6 ; 
+    border-radius: 0 !important;
+  }
+  
+
+  a:link, a:visited {
+  color: (internal value);
+  text-decoration: underline;
+  cursor: auto;
+}
+
+
+
+/*what comes under is for the chat part */
+
+ #chatTitle {
+    margin: 0;
+    padding: 0.8vh;
+    text-align: center;
+    font-size: 14px;
+    color: #858282;
+    text-shadow: 1px 2px 2px white;
+    text-transform: uppercase;
+ }
+ 
+.chat{
+  word-wrap: break-word; /*Causes the text to break*/
+  overflow-wrap: break-word;
+  text-align: left;
+  max-height: 28vh;
+  overflow-y: scroll;/*Shows scroll right away, starts scrolling after max height is reached*/
+}
+  .chat-row {
+  /*display: inline-block;
+  max-width: 16vw;*/
+   /* padding: 10px 0;*/
+  padding-left: 0.6vw;
+  border-bottom: 1px solid #721c24;
+  width: 15vw;
+ 
+  }
+
+  /*.chat-row span, .chat-row strong{
+    display: inline-block;
+    max-width: 16vw;
+  }*/
+
+  .open-button {
+    background-color: #9fc963;
+    color: white;
+    padding: 16px 20px;
+    border: none;
+    cursor: pointer;
+    opacity: 0.8;
+    position: fixed;
+    bottom: 10.5vh;  /*23px*/
+    left: 18vw;  /*28px*/
+    width: 15vw;  /*280px*/
+    height: 6.5vh;
+  }
+
+  /* The popup chat - hidden by default */
+.chat-popup {
+  display: none;
+  position: fixed;
+  bottom: 9.5vh;
+  left: 17.5vw;
+  border: 2px solid #f1f1f1;
+  z-index: 9;
+}
+
+/* Add styles to the form container */
+.form-container {
+  max-width: 16vw;
+  padding: 2vh;
+  background-color: white;
+}
+
+/* Full-width textarea */
+.form-container textarea {
+  width: 100%;
+  padding: 15px;
+  margin: 5px 0 22px 0;
+  border: none;
+  background: #f1f1f1;
+  resize: none;
+  min-height: 8vw;
+}
+
+/* When the textarea gets focus, do something */
+.form-container textarea:focus {
+  background-color: #ddd;
+  outline: none;
+}
+
+/* Set a style for the send */
+.form-container .btn {
+  background-color: #858282;
+  color: white;
+  padding: 16px 20px;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  height: 6vh;
+  margin-bottom:10px;
+  opacity: 0.8;
+}
+
+/* Add a red background color to the cancel button */
+.form-container .cancel {
+  background-color: #D56451;
+  color: white;
+}
+
+/* Add some hover effects to buttons */
+.form-container .btn:hover, .open-button:hover {
+  opacity: 1;
+} 
+
+/* Styles for "logout circle"*/
+.btn-circle.btn-xl { 
+  width: 70px;
+  height: 70px;
+  padding: 10px 16px;
+  border-radius: 35px;
+  font-size: 24px;
+  line-height: 1.33;
+ /* margin-top: 2vh;*/
+  margin-left: 5vw; 
+  background-color: #9fc963;
+  border-color: #9fc963;
+  
+}
+/* Styles for Setup PM Task*/
+.btn-circle.btn-sm { 
+  width: 45px;
+  height: 45px;
+  /*padding: 5px 8px;*/
+  border-radius: 24px;
+  font-size: 11px;
+  line-height: 0.8;
+ /* margin-top: 2vh;
+  margin-right: 5vw;
+  align-content: center; */
+  background-color: #9fc963;
+  border-color: #9fc963;
+
+  display: table;/*This last 2 lines allow to center align the button*/
+  margin: auto;
+  
+}
+.tab-content {  /*Making the visible rectangle*/
+  width: 95%;
+  height: 95%;
+  /*padding: 12%;*/
+  border: 1px solid #A9A3A2;
+  border-width: thin;
+}
+
+.category { /*Home tab*/
+  /*margin-top: 1px; */
+  background-size: 100% 100%;/* width height*/
+  margin-top: 4%; /*padding: 5% 0;*/
+  text-align: center;
+}
+
+.category1 {/*Vehicle report tab
+  /*margin-top: 1px; */
+  background-size: 100% 200% !important;
+  margin-top: 2%;
+  margin-left: 2%;
+}
+.category2 {/*Deficiency report tabs
+  /*margin-top: 1px; */
+  background-size: 100% 100%;
+  margin-top: 2%;
+  margin-left: 2%;
+}
+
+.nav-pills {
+  padding-top: 2.5vh;
+  margin-left: 4.5vw;
+}
+
+/*Table scrollable styles, Deficiency report table*/
+.table-responsive-md{
+  max-height:52vh;  /*was 50 vh, try 40%*/ 
+  overflow:scroll;
+
+}
+.table-responsive-md thead tr:nth-child(1) th {
+    background: #ede6e6 ;
+    position: relative;
+    top: 0;
+    z-index: 10;
+}
+
+  #particularVehicle{
+    display: none;
+  }
+
+	.containingSquare{ /*Parent, is a column*/
+    width: auto;
+    height: 10vh; 
+    border: 1px solid #A9A3A2;
+    border-width: thin;
+   /* padding: 3%;*/
+
+  }
+  .areaContainingSquare{ /*Child, background is gonna be the same as its parent*/
+    background-size: 100% 100%;/* width height*/
+    margin: 2%;
+  }
+
+  .vSummaryInfo{
+    white-space: pre-wrap;/*For applying /n in string  */
+  }
+
+  .table-responsive-sm{
+    max-height:35vh;  
+    overflow:scroll;
+  }
+
+  #singleAlert {
+    z-index: 10;
+    position: fixed;
+    width: 35vw;
+    height:25vh;
+    left:50%;
+    transform:translateX(-50%);
+    top:25vh;
+    font-size: larger;
+  }

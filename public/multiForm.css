@@ -1,0 +1,133 @@
+#messageEmails {
+  min-height: 18vh;
+	min-width: 18vw;
+ }
+  
+/*.card-body{
+		text-align: center;
+		align-items:center;
+        justify-content:space-between; 
+	
+}*/
+  .btn-group {
+    width: 90%;
+    margin: 0 auto 10px auto;
+  }
+  .back {
+    float: left;
+  }
+  .continue {
+    float: right;
+  }
+
+/* Multi-Part CSS */
+#step2, #step3, #step4 { /*It was input[type=checkbox], but it affects checkbox of deficiency reports  */
+  position: absolute;
+  /* Position the checkbox in upper left corner */
+  opacity: 0;
+}
+
+/*Show calendar icon instead of arrow*/
+input[type="date"] {
+  position: relative;
+  padding: 8px;/*10px;  */
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  color: transparent;
+  background: none;
+  z-index: 1;
+}
+
+/*input[type="date"]:after {
+  color: transparent;
+  background: none;
+  display: block;
+  font-family: 'FontAwesome';
+  content: '\f073';   /* This is the calendar icon in FontAwesome 
+  width: 0.2vw;
+  height: 0.4vh;
+  position: absolute;
+  top: 12px;
+  right: 10vw;
+  color: #999;
+}*/
+
+input[type="date"]:before {
+  color: transparent;
+  background: none;
+  display: block;
+  font-family: 'FontAwesome';
+  content: '\f073'; /* This is the calendar icon in FontAwesome */
+  max-width: 15px;
+  min-height: 20px;
+  position: absolute;
+  top: 12px;
+  right: 6px;
+  color: #999;
+}
+
+#interval{
+	max-width:10.5vw;
+	min-height:5.6vh;
+}	
+
+#lastMileageService{
+  padding: 8px;
+  max-width:10.5vw;
+	min-height:5.6vh;
+}
+
+/* Styling Parts */
+#part1,
+#part2,
+#part3,
+#part4 {
+  z-index: 2;
+  display: block;
+  height: auto;
+  opacity: 1;
+  transition: opacity 1s ease-in-out;
+}
+
+/* Hidden Parts */
+#part2,
+#part3,
+#part4 {
+  opacity: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* Show Step 2 & Hide Step 1 */
+#step2:checked ~ #part2 {
+  opacity: 1;
+  height: auto;
+}
+#step2:checked ~ #part1 {
+  opacity: 0;
+  height: 0;
+  display: none;
+}
+
+/* Show Step 3  & Hide Step 2 */
+#step3:checked ~ #part3 {  /*Selects every element with ID part 3 that are preceded by #step3:checked*/
+  opacity: 1;
+  height: auto;
+}
+#step3:checked ~ #part2 {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* Show Step 4  & Hide Step 3 */
+#step4:checked ~ #part4 {  /*Selects every element with ID part 4 that are preceded by #step4:checked*/
+  opacity: 1;
+  height: auto;
+}
+#step4:checked ~ #part3 {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}

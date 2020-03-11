@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="X-UA-Compatible" />
+    <title>Cyntrx PM Tool</title>
+	<link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet">    <!-- 3.3.7-->
+	<link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+
+	
+	<link rel="stylesheet" href="login.css">
+	<link rel="stylesheet" href="multiForm.css">
+	<link href = "2Form.css" rel = "stylesheet">
+	<!--<link rel="stylesheet" href="styles.css"> -->
+
+
+  </head>
+  <body>
+	<div class="container-fluid page-wrapper">
+		<div class="card" id="userFormArea">
+			<article class="card-body">
+				<h5 class="card-title text-center mb-4 mt-1" style="color: #858282;	text-shadow: 1px 2px 2px white;">Sign in</h5>
+				<hr>
+				<div class="brand">PM Tool</div>
+				<form id="userForm" class="user-form">
+					<div class="form-group">
+						<div class="input-group">
+							<div class="input-group-prepend">
+								<span class="input-group-text"> <i class="fa fa-user"></i> </span>
+					 		</div>
+							<input name="user-name" id = "userName" class="form-control c-form-input" placeholder="Username..." type="text" required autofocus/>
+						</div> <!-- input-group.// -->
+					</div> <!-- form-group// -->
+					<div class="form-group">
+						<div class="input-group">
+							<div class="input-group-prepend">
+								<span class="input-group-text"> <i class="fa fa-lock"></i> </span>
+					 		</div>
+							<input name ="user-password" id="userPassword" class="form-control c-form-input" placeholder="Password..." type="password" autocomplete ="on" required/>
+						</div> <!-- input-group.// -->
+					</div> <!-- form-group// -->
+					<div class="form-group">
+						<button type="submit" class="btn btn-primary enter-chat"> Login  </button>
+					</div> <!-- form-group// -->
+					<p class="text-center"><a href="#" class="btn">Forgot password?</a></p>
+				</form>
+			</article>
+		</div> <!-- card.// -->
+
+		<div class="row" id="initialArea"> 
+			<div class="row" style="height: 9vh;">
+				<div class="col-md-10">
+					<h1></h1>
+				</div>
+				<div class="col-md-2">
+					<div class="dropdown">
+						<button type="button" class="btn btn-success btn-circle btn-xl" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fa fa-user"></i></button>
+						<div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+							<span class="dropdown-item-text" id="accname">Just text</span>
+							<span class="dropdown-item-text">Manage Account</span>
+							<a class="dropdown-item" id="logout" href="#">Sign out</a>
+							<!--a class="dropdown-item-text" href="#">Text Link</a-->
+							
+						</div>
+					</div> 
+				</div>	
+			</div>	
+			
+				<div class="row" style="height: 80vh; margin-top: 1%;">
+					<div class="col-md-2 mb-3"> <!-- mb sets margin-bottom space to 3   mb-3 -->
+						<ul class="nav nav-pills flex-column" id="myTab" role="tablist"> 
+						<!--<class = "nav-pills" provides tab like functionality and class = "flex-column" provides vertical alignment> -->
+								<li class="nav-item">
+									<a class="nav-link active" id="home-tab" data-toggle="tab" href="#home" role="tab" aria-controls="home" aria-selected="true">
+										<i class="fa fa-home fa-fw"></i>Home
+									</a>
+								</li>
+								<li class="nav-item">
+									<a class="nav-link" id="vehicle-tab" data-toggle="tab" href="#vehicleList" role="tab" aria-controls="vehicleList" aria-selected="false">
+										<i class="fa fa-truck fa-fw"></i>Vehicle List
+									</a>
+								</li>
+								<li class="nav-item">
+									<a class="nav-link" id="deficiency-tab" data-toggle="tab" href="#repDef" role="tab" aria-controls="repDef" aria-selected="false">
+									<i class = "fa fa-bug fa-fw"></i>
+									Report Deficiency
+									</a>
+								</li>
+						</ul>
+					</div>
+					<div class="col-md-10">
+						<div class="tab-content" id="myTabContent">
+						<!-- <class = "tab-pane fade " id's listed have to match the href = "of the respcetive links"> -->
+							<div class="tab-pane fade show active category" id="home" role="tabpanel" aria-labelledby="home-tab">
+								<div class="container">
+									<div class="row">
+										<div class="col-md-12">
+											<h3 id="welcome"> </h3>
+											<p><a href="https://www.cyntrx.com" style="font-size: 20px;">Support</a></p>
+										</div>	
+									</div>
+
+									<button class="open-button" onclick="openForm()">Chat</button>
+									<div class="chat-popup" id="chatMessageForm">
+										<div class="chat" id="chatMessageDisplay">
+											<h4 id = "chatTitle">Conversation</h4>
+											<!-- user messages goes here -->
+										</div>
+										<form class="form-container">
+											<h6 style="text-align: left;">Type message</h6>
+											<!--<label for="msg"><b>Message</b></label>-->
+											<textarea placeholder="Type message.." name="msg" id="chatMessageBox" required></textarea>
+										
+											<button type="submit" class="btn">Send</button>
+											<button type="button" class="btn cancel" onclick="closeForm()">Minimize</button>
+										</form>
+									</div>
+
+								</div>	
+							</div>
+							<div class="tab-pane fade category1" id="vehicleList" role="tabpanel" aria-labelledby="vehicle-tab">
+								<div id="allVehicles"> <!--ID used for hiding and showing table -->			
+									<div class="container" > <!--margin top and button 4%-->
+										<h2 style = "margin-top: 3%;">Vehicle List</h2>
+										<div class="table-responsive-md" id="vList" style="margin-top: 3.5%"> 
+											<!--Vehicle table goes here-->
+										</div>	
+									</div>		
+								</div>	
+								<div class="container" id="particularVehicle"> <!--Vehicle info-->
+									<h3>Vehicle Summary</h3>
+									<div class="row" style="margin-top: 1.5%;">
+										<div class="col-md-4 containingSquare">
+											<div class ="areaContainingSquare">
+												<p class ="vSummaryInfo"></p>
+											</div>	
+										</div>	
+										<div class="col-md-5"></div> <!--Giving space-->
+										<div class="col-md-3">
+											<p style="text-align: center;">Setup PM Task</p>
+											<button type="button" class="btn btn-success btn-circle btn-sm" id="createPMTask" aria-expanded="false"><i class="fa fa-plus" aria-hidden="true"></i></button>
+										</div>
+									</div>
+									<br>
+									<h4>Maintenance Task</h4>
+									<div class="container" style="margin-top: 3%;">
+										<div class = "table-responsive-sm">
+											<table class = "table">
+												<thead>
+													<tr>
+														<th>Task</th>
+														<th>Last Service</th>
+														<th>Current</th>
+														<th>Next Service</th>
+														<th>Remaining</th>
+														<th>Status</th>
+														<th>     </th>
+													</tr>
+
+												<thead>
+												<tbody id = "DBMTask">
+												</tbody>
+											</table>
+										</div>
+									</div>	
+
+									<br>
+									<h4>Deficiency Reports</h4>
+									<div class="container" style="margin-top: 3%">
+										<div class="table-responsive-sm">
+											<table class="table">
+												<thead>
+													<tr>
+														<th>Submitted by</th>
+														<th>Submitted</th>
+														<th>Status</th>
+														<th>Technician</th>
+														<th>View</th>
+													</tr>
+												</thead>	
+												<tbody id="DBDefReports">
+												</tbody>	
+											</table>											
+										</div>
+									</div>
+
+								</div>
+							</div>
+							<div class="tab-pane fade category2" id="repDef" role="tabpanel" aria-labelledby="deficiency-tab">
+								<div class="container">
+									<h2 style = "margin-top: 3%; margin-left: 2%;">Report Deficiency</h2>
+									<div class="row" style = "margin-top: 4%;">
+										<form id="vinForm" class="form-inline">
+											<div class="form-group">
+												<div class="col-md-5">
+													<label for="vin"><h5>Enter VIN:</h5></label>
+												</div>	
+												<div class="col-md-7">
+													<input type="text" class="form-control" id="vin"  name="vin" style= "width: 18vw" autocomplete="on"/>
+												</div>	
+											</div>
+										</form>
+									</div>
+								
+								
+									<div class="row" style="margin-top: 3%">
+										<form id="messageDeficiency">
+											<div class="form-group" style="height: 80%";>
+												<textarea name="message-box" class="form-control text-area" id="deficiencyBox" placeholder="Type your comments ..." cols="100" rows="12" style="margin-left: 5%" disabled></textarea>
+												<br/>
+												<input type="submit" id= "send-report"class="btn btn-primary send-btn" value="Submit" style="margin-left: 5%" disabled required/>
+											</div>
+										</form>
+									</div>
+								</div>	
+							</div>
+						</div><!--tab-content-->
+					</div><!--col-ms-10 -->
+				</div><!--row -->		
+		</div>
+		<div>
+			<aside class="col-md-3 aside-bar" style="display: none;">
+				<div class="well"><!--adds a rounded border around an element with a gray background color and some padding  -->
+					<h4>Logged Users</h4>
+					<ul id="users" class="list-group">
+						<!-- List of logged user goes here -->
+					</ul>
+				</div>
+			</aside>
+		</div>
+	</div><!--container page-wrapper-->
+			
+
+		
+		
+		
+		
+     
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+	
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>		
+
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment-with-locales.min.js"></script>	
+					
+	<script src="/socket.io/socket.io.js"></script>
+	
+    <script>
+	   //var socket = io.connect(); 
+      //var socket = io.connect('http://localhost:3001', {'sync disconnect on unload': true }); 
+	  //var socket = io('http://localhost:3001');
+	  //var socket = io.connect('http://localhost:3001', {'forceNew': true});
+	  var socket = io.connect('http://localhost:8000', {'reconnection': true, 'reconnectionDelay': 500, 'reconnectionAttempts': 10});
+	  
+	  
+	  
+      var initialArea = document.querySelector("#initialArea");
+      var chatMessageForm = document.querySelector("#chatMessageForm");
+      var chatMessageBox = document.querySelector("#chatMessageBox");
+      var userFormArea = document.querySelector("#userFormArea"); 
+      //var userForm = document.querySelector("#userForm");
+	  
+	  var userName = document.querySelector("#userName");
+	  var userPassword = document.querySelector("#userPassword");
+	  
+      
+      var chatMessageDisplay = document.querySelector("#chatMessageDisplay");
+      var users = document.querySelector("#users"); //container of list of connected users, not used now
+	  var fragment = document.createDocumentFragment();
+	  
+	
+	   var logoutB = document.querySelector("#logout");
+	   var accName = document.querySelector("#accname");
+	   var welcome = document.querySelector("#welcome");	
+
+	 
+	   var vehicleTab= document.querySelector("#vehicle-tab");
+	 
+	   var vehicleTableArea= document.querySelector("#vList");
+
+	   var allVehicles = document.querySelector("#allVehicles");
+	   var particularVehicle = document.querySelector("#particularVehicle");
+
+
+
+	   var vinCheck = document.querySelector("#vinForm");
+	   var vinText = document.querySelector("#vin");
+
+	   var vinBox= document.querySelector("#deficiencyBox")
+	   var vinSubmit= document.querySelector("#messageDeficiency"); 
+
+	   //var DBDefReports = document.querySelector("#DBDefReports");
+
+
+	 
+     // $(document).ready(function(){
+		userFormArea.addEventListener("submit", function(event) {  //Initial form to enter 
+			event.preventDefault();
+			event.stopPropagation();
+	
+			socket.emit("login_register", { user: userName.value, pass: userPassword.value}, function(data) {   
+				/*if (data) {    //This would be executed if callback is set to true, when server receives this
+				alert("Call back test");
+				//userFormArea.style.display = "none";
+				//initialArea.style.display = "flex";
+				} */
+			});
+			userName.value = "";
+			userPassword.value = "";
+		}); 
+	  //});	
+		
+		function processMessageForm(event){
+				//alert("Recognize chat submit");
+				event.preventDefault();
+				event.stopPropagation();
+				socket.emit("message-from-client", {
+					message: chatMessageBox.value
+				});	
+				chatMessageBox.value = "";
+		}	
+		chatMessageForm.addEventListener("submit", processMessageForm); //Sending chat messages
+		/* messageForm.addEventListener("keyup", function(e){
+			//e.stopPropagation();
+			var code = e.keyCode || e.which;
+			if (code === 13){
+				//alert("Recognize the enter");
+				processMessageForm(e);
+			}
+		});   */
+
+		socket.on("new-message", function(event) {
+			var divTag = document.createElement("div");
+			divTag.innerHTML =
+			'<div class="chat-row"><strong>' +
+			event.user +
+			": </strong>" +
+			"<span>" +
+			event.message +
+			"</span></div>";
+			fragment.appendChild(divTag);
+			chatMessageDisplay.appendChild(fragment);
+		});
+
+
+		socket.on("new_entry", function(msg){
+			alert("Thanks for registering "+ msg.us+ " Please Log in");
+		});
+		
+		socket.on("logged_in", function(msg){
+	
+			accName.innerHTML = msg.us;
+			welcome.innerHTML = msg.us+", Welcome to CyntrX PM Tool";
+			$(document).ready(function () {
+				userFormArea.style.display = "none";
+				//socket.emit("sendinfo", {user: msg.us}, function(data) {});	
+				
+
+				initialArea.style.display = "block";
+
+				
+				//setTimeout(() => window.location.reload(), 1);
+				
+			    //document.location = 'b.html';	
+				//document.location.replace('http://localhost:3001/b.html');
+				//document.location.assign('http://localhost:3001/b.html');
+			
+			
+				//socket.emit("sendinfo", function(){});
+				//userFormArea.style.display = "none";
+				//initialArea.style.display = "flex";
+				//userFormArea.style.visibility = "hidden";
+				//initialArea.style.visibility = "flex";
+				//userFormArea.hide();
+				//initialArea.show();
+				//initialArea.html("Welcome to Cyntrx PM Tool " + name.us + ", nice to see you again!");
+			
+			});	
+			//socket.emit("sendinfo", {user: msg.us}, function(data) {});	
+			//alert(msg.us);
+		});
+		
+		socket.on("get-loggedUsers", function(data) { //List of logged users
+			var userHtml = "";
+			data.forEach(function(each, index) {
+				userHtml += '<li class="list-group-item list-item">' + each + "</li>";
+			});
+			users.innerHTML = userHtml;
+		});
+		
+	  socket.on("testerEvent", function(data){
+			alert(data.description);//document.write(data.description)
+	  });
+	  
+	  socket.on("username_exists", function(data){
+			//userFormArea.style.display = "flex";
+			//initialArea.style.display = "none";
+			userName.value = data.username;
+			alert("User "  + data.username + " already exists. Please enter right password");
+			//initialArea.html("Welcome to Cyntrx PM Tool " + name.us + ", nice to see you again!");
+	  });
+	  /*window.onpopstate = function(event) { //Works by itself
+				alert("location: " + document.location + ", state: " + JSON.stringify(event.state));
+	  };*/
+	  
+
+	socket.on('error', function(){ //Reconnect to server when an error occurs 
+		socket.socket.connect();
+	});
+	  
+	  
+/*	window.onbeforeunload = function(e) { 
+		socket.emit("refresh/back",  function() {});
+		e.preventDefault(); // Cancel the event	
+		e.returnValue = ''; // Chrome requires returnValue to be set
+		return ''; //Doesn't show custom messages
+		
+	};  */
+	logoutB.addEventListener("click", function(event) {  
+			event.preventDefault();
+			event.stopPropagation();
+			//alert("logout try");
+			socket.emit("logout", function() {});
+	}); 
+
+	socket.on("loggedout", function() {
+		$(document).ready(function () {
+				initialArea.style.display = "none";
+				userFormArea.style.display = "block";
+				//socket.emit("sendinfo", {user: msg.us}, function(data) {});		
+		});	
+		location.reload(true);
+	});
+
+	let vehicleTabPressedTimes = 0;
+	vehicleTab.addEventListener("click", function(e) {
+			e.preventDefault();
+			//e.stopPropagation();
+			if(vehicleTabPressedTimes === 0){
+				socket.emit("requestVehicleList", function(){});
+				vehicleTabPressedTimes++;
+			}	
+			else{
+				particularVehicle.style.display = "none";
+				allVehicles.style.display = "block";
+			}
+	});   //	}, {once: true});
+
+
+	socket.on('vehicleTable', function(data) {
+		//particularVehicle.style.display = "none";
+		//allVehicles.style.display = "block";
+		
+		let table = document.createElement('TABLE'); // This 2 lines are the same as <table class="table table-striped">
+		table.classList.add("table-striped");
+		//table.setAttribute("id", "dataTable");	
+		
+		vehicleTableArea.appendChild(table);   //vehicleTableArea is the id of a div
+		let tableHead = document.createElement('THEAD');
+		table.appendChild(tableHead);
+		let tr = document.createElement('TR');
+		tableHead.appendChild(tr);
+		for (let i = 0, max = data.fields.length; i < max; i++) {
+			let th = document.createElement('TH');
+			//th.width = '75';
+			th.appendChild(document.createTextNode(data.fields[i].name));
+			tr.appendChild(th);
+		}
+	
+		let th = document.createElement('TH'); //These 3 lines added, for head of "view" final column
+		//th.width = '75';
+		th.appendChild(document.createTextNode("View"));
+		tr.appendChild(th);
+		
+		let tableBody = document.createElement('TBODY');
+		table.appendChild(tableBody);
+
+		
+		for (let i = 0, max = data.rows.length; i < max; i++) {
+			let buttonID; //variable that is gonna save the VIN 
+
+			let tr = document.createElement('TR');
+			for (let k = 0, max = data.fields.length; k < max; k++) {
+				let td = document.createElement('TD');
+				if(k===2){ // Get the value from VIN column
+					buttonID = data.rows[i][data.fields[k].name];
+				}
+				td.appendChild(document.createTextNode(data.rows[i][data.fields[k].name]));
+				tr.appendChild(td);
+			}
+			/*let td = document.createElement('TD');//3 lines added for final column with fuck
+			td.appendChild(document.createTextNode("Fuck!!"));
+			tr.appendChild(td);*/
+
+			let btnview = document.createElement("BUTTON");//Add buttons to the last row
+			btnview.id = buttonID;
+			btnview.setAttribute("type", "button");
+			btnview.innerHTML = "View"; 
+		 
+			let td = document.createElement('TD');
+			td.appendChild(btnview);
+
+			btnview.addEventListener('click', function() { //Add the listener right after is appended as a child
+				var specific = this.id;
+				//alert("My ID is: " + specific);
+				allVehicles.style.display = "none";
+				particularVehicle.style.height= "118vh";
+				particularVehicle.style.display = "block";
+
+				socket.emit("vehicleSummaryRequest", {vin: specific});
+			});
+			
+			tr.appendChild(td);
+			tableBody.appendChild(tr);
+		}
+		/*var html='';
+		for (var i=0; i<data.rows.length; i++) {
+			html += data.rows[i].VIN + ' ' + data.rows[i].DeviceID + '<br>';
+		}  
+		vehicleTableArea.innerHTML = html;*/
+		
+		/*vehicleTab.removeEventListener("click", function(e) { //Remove event listener so same table is not appended again
+			e.preventDefault();
+		}, true);// true capture */
+	
+	});
+	  
+	vinCheck.addEventListener("submit", function(event) { 
+			event.preventDefault();
+			event.stopPropagation();
+	
+			socket.emit("vin_exists", { vinVal: vinText.value}, function(data) {   
+			});
+			vinText.value = "";
+	}); 
+
+	socket.on("isVin", function(data) {
+		if(data.exists == 1){
+			document.getElementById("deficiencyBox").disabled = false;
+			document.getElementById("send-report").disabled = false;
+			vinText.value = data.vinVal;
+			vinText.disabled = true;
+		}
+		else{
+			alert("Type a correct VIN");
+		}
+	});
+	  
+	vinSubmit.addEventListener("submit", function(event) {  //form with VIN and user description is submitted
+			event.preventDefault();
+			event.stopPropagation();
+	
+			socket.emit("VINReport", { vinVal: vinText.value, comments: vinBox.value}, function(data) {   
+			});
+			vinText.value = "";
+			vinBox.value = "";
+			vinText.disabled = false;
+			vinBox.disabled = true;
+			document.getElementById("send-report").disabled = true;
+	});   
+
+	socket.on("populateSquare", function(data){
+		//alert(data.vin + " "+data.vName + " "+data.vGroup + " ");
+		$(".vSummaryInfo").html("VIN: "+data.vin +"\nVehicle: "+data.vName +"\nGroup: "+data.vGroup);
+	});
+
+	socket.on("populatePMTask", function(data){//PM Task, data contains the rows of the table, plus the odometer reading
+		let tableRef = document.querySelector("#DBMTask");
+		while(tableRef.hasChildNodes()) {//If body is populated a.k.a has children, empty it
+		 	tableRef.removeChild(tableRef.firstChild);
+		}
+		tableRef = document.querySelector("#DBMTask");
+
+		for(let i= 0; i < data.rows.length; i++) {
+			let nextService, remaining, status;
+	
+			let newRow = tableRef.insertRow(-1);
+	
+			let newCell = newRow.insertCell(0); //Task Name
+			let newText = document.createTextNode(data.rows[i].taskName+" ("+data.rows[i].taskMetric+")");
+			newCell.appendChild(newText);
+			
+			newCell = newRow.insertCell(1); // Last Service
+			newText = document.createTextNode(data.rows[i].lastService);
+			newCell.appendChild(newText);
+
+			if(data.rows[i].taskMetric == "Distance"){//Current 
+				newCell = newRow.insertCell(2);
+				newText = document.createTextNode(data.lastOdometer); 
+				newCell.appendChild(newText);
+			}
+			else{
+				newCell = newRow.insertCell(2);
+				newText = document.createTextNode(moment().format('YYYY-MM-DD')); //Current day 
+				newCell.appendChild(newText);
+			}
+
+			if(data.rows[i].taskMetric == "Distance"){//Next Service
+				newCell = newRow.insertCell(3);
+				nextService = parseInt(data.rows[i].lastService) + parseInt(data.rows[i].intervalTask);
+				newText = document.createTextNode(nextService);//Next service = Last service + interval
+				newCell.appendChild(newText);
+			}
+			else{
+				newCell = newRow.insertCell(3);
+				//alert(moment(data.rows[i].lastService).add(parseInt(data.rows[i].intervalTask),"days").format('YYYY-MM-DD'));
+				nextService = moment(data.rows[i].lastService).add(parseInt(data.rows[i].intervalTask),"days").format('YYYY-MM-DD');
+				newText = document.createTextNode(nextService);//Next service = Last service + interval
+				newCell.appendChild(newText);
+			}
+
+			if(data.rows[i].taskMetric == "Distance"){//Remaining
+				newCell = newRow.insertCell(4);
+				remaining = Math.round((nextService - data.lastOdometer) * 100) / 100;
+				newText = document.createTextNode(remaining);//Remaining = Next service - current
+				newCell.appendChild(newText);
+			}
+			else{
+				newCell = newRow.insertCell(4);
+				let startDate = moment(); //Today
+				let endDate = moment(nextService);
+				remaining = endDate.diff(startDate, 'days');		
+				newText = document.createTextNode(remaining);//Remaining = Next service - current
+				newCell.appendChild(newText);
+			}
+
+			if(remaining<1){ //Establishing status
+				status = "Past Due";
+				if(status !== data.rows[i].Status){
+					sendEmails2(data.rows[i].emailList,"Task Past Due", data.rows[i].VIN, remaining);
+					socket.emit("updateStatusinpmtaskDB", {status: status, vin: data.rows[i].VIN, taskID: data.rows[i].taskID});
+					doSingleAlert(data.rows[i].VIN, " PM Task Past Due");
+
+				}	
+			}
+			else if((remaining > 0) && (remaining<parseInt(data.rows[i].intervalTask))){
+				status = "Coming Due";
+				if(status !== data.rows[i].Status){
+					sendEmails2(data.rows[i].emailList,"Task Coming Due", data.rows[i].VIN, remaining);
+					socket.emit("updateStatusinpmtaskDB", {status: status, vin: data.rows[i].VIN, taskID: data.rows[i].taskID});
+					doSingleAlert(data.rows[i].VIN, " PM Task Coming Due");
+				}
+			}
+			else 
+				status = "Good";
+         
+			newCell = newRow.insertCell(5); //Status
+			newText = document.createTextNode(status);
+			newCell.appendChild(newText);
+
+			newCell = newRow.insertCell(6);
+			let btnEditPMTask = document.createElement("button");
+			btnEditPMTask.id = data.rows[i].taskID;
+			btnEditPMTask.setAttribute("type", "button");
+			btnEditPMTask.innerHTML = "Edit";
+
+			newCell.appendChild(btnEditPMTask);
+
+			btnEditPMTask.addEventListener('click', function() { //Add the listener right after is appended as a child
+				var specificTask = this.id;
+				//alert("My ID is: " + specificTask);
+				socket.emit("editPMTask", {id: specificTask});
+			});
+		}	
+
+	});
+
+
+	socket.on("populateDefReports", function(data){ 
+
+		let tableRef = document.querySelector("#DBDefReports");
+		while(tableRef.hasChildNodes()) {//If body is populated a.k.a has children, empty it
+		 	tableRef.removeChild(tableRef.firstChild);
+		}
+		tableRef = document.querySelector("#DBDefReports");
+		
+		for(let i= 0; i < data.rows.length; i++){
+			let newRow = tableRef.insertRow(-1);
+			//let btnDefRepID;
+
+			let newCell = newRow.insertCell(0);
+			let newText = document.createTextNode(data.rows[i].submittedBy);
+			newCell.appendChild(newText);
+			
+			newCell = newRow.insertCell(1);
+			newText = document.createTextNode(data.rows[i].timestamp);
+			newCell.appendChild(newText);
+
+			newCell = newRow.insertCell(2);
+			newText = document.createTextNode(data.rows[i].completed);
+			newCell.appendChild(newText);
+
+			newCell = newRow.insertCell(3);
+			newText = document.createTextNode(data.rows[i].technician);
+			newCell.appendChild(newText);
+
+			newCell = newRow.insertCell(4);
+			let btnViewDefRep = document.createElement("button");
+			btnViewDefRep.id = data.rows[i].faultid;
+			btnViewDefRep.setAttribute("type", "button");
+			btnViewDefRep.innerHTML = "View";
+
+			newCell.appendChild(btnViewDefRep);
+
+			btnViewDefRep.addEventListener('click', function() { //Add the listener right after is appended as a child
+				var specificRep = this.id;
+				//alert("My ID is: " + specificRep);
+				socket.emit("deficiencyReportRequest", {id: specificRep});
+			});
+
+		}
+	});
+
+	socket.on("customerDescription", function(data){
+		doModal(data.row[0].faultid, data.row[0].des, data.row[0].VIN, data.row[0].completed, data.row[0].comments);//doModal(data.id, data.description, data.vin)
+	});
+
+
+	function openForm() { //Show chat
+		document.getElementById("chatMessageForm").style.display = "block";
+	}
+
+	function closeForm() {//Hide chat
+		document.getElementById("chatMessageForm").style.display = "none";
+	}
+
+	function doModal(heading, description, vin, done, comments) {
+			let html =  '<div id="reportModal" class="modal fade">';
+			html += '<div class="modal-dialog modal-dialog-centered" role="document">';
+			html += '<div class="modal-content">';
+			html += '<div class="modal-header">';
+			html += '<h4 class="modal-title">Deficiency Report ID: '+heading+'</h4>'
+			html += '<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>';
+			html += '</div>';// modal-header
+			html += '<div class="modal-body">';
+			html += '<form id="modalForm">';
+			html += '<div class="form-group">';
+			html += '<label for="customerComment">Customer comments</label>';
+			html += '<textarea class="form-control" id="customerComment" rows="4" disabled>'+description+'</textarea>';
+			html += '</div>';//form-group
+			html += '<div class="form-group">';
+			html += '<label for="techNotes">Technician notes</label>';
+			html +='<textarea class="form-control" id="techNotes" rows="4" required>'+comments+'</textarea>';
+			html += '</div>';//form-group
+			html += '<div class="form-check">';
+			html += '<input type="checkbox" class="form-check-input" id="completed" value = "1" checked="checked"/>';
+			html += '<label for = "completed" class="form-check-label">Complete</label>';
+			html += '</div>';//form-group
+			html += '</form>';
+			html += '</div>';// modal-body
+			html += '<div class="modal-footer">';
+			html += '<button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>';
+			html += '<button type="submit" class="btn btn-primary" id ="techSubmit" form="modalForm">Submit</button>';
+			html += '</div>';  // footer
+			html += '</div>';  // content
+			html += '</div>';  // dialog
+			html += '</div>';  // modalWindow
+
+			$('#particularVehicle').append(html);//$('body').append(html);
+			if(done)
+				$("#techNotes").attr('disabled','disabled');
+			
+			$("#reportModal").modal();
+			$("#reportModal").modal('show');
+
+			$('#reportModal').on('hidden.bs.modal', function (e) {
+				$(this).remove();
+			});
+
+			$('#completed').on('change', function () { //Assign 0 if checkbox is unchecked or 1 if it's checked 
+				this.value = this.checked ? 1 : 0;
+				if(this.value == 0)
+					//$("#techNotes").html(comments);
+					$("#techNotes").removeAttr('disabled');			
+				//console.log(this.value);
+			 }).change();
+
+			document.querySelector('#modalForm').addEventListener("submit", function(event) {  
+				event.preventDefault(); //without this, it closes after submission but goes back to home
+				event.stopPropagation();
+				//alert(customerComment.value);
+				//alert(techNotes.value);		
+				//alert(document.querySelector("#completed").value);
+				socket.emit("finalDefReport",{techNotes: techNotes.value, done: document.querySelector("#completed").value, id: heading, vin: vin});//id for inserting in data base, vin for refreshing
+
+				$('#reportModal').modal('hide');
+			});   
+	}
+
+	function doPMModal(vin){ // VIN as parameter
+		let html = '<div id="PMModal" class="modal fade">';
+		html += '<div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 30vw">'; 
+		html += '<div class="modal-content">';
+		html += '<div class="modal-header">';
+		html += '<h4 class="modal-title">PM Task Creation</h4>';
+		html += '<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>';
+		html += '</div>';	//modal-header
+		html += '<div class="modal-body">';
+		html += '<form role="form" id="multiForm">';
+		html += '<input id="step2" type="checkbox"/>';
+		html += '<input id="step3" type="checkbox"/>';
+		html += '<input id="step4" type="checkbox"/>';
+		html += '<div id="part1" class="form-group" active>';
+		html += '<div class="input-group">';
+		html += '<div class="card" style ="min-width: 50%; min-height: 30vh; margin-left: 25%; margin-top: 8%;">';
+		html += '<div class="card-body">';
+		html += '<h6 class="card-title" style="margin-top: 1.5vh;">Choose PM Task</h6>';
+		html += '<select class= "form-control" id="PMTask" style="margin-top: 5vh;">';
+		html += '<option value="TOIL">TOIL</option>';
+		html += '<option value="TRA">TRA</option>';
+		html += '<option value="TRB">TRB</option>';
+		html += '</select><br>';
+		html += '<div class="btn-group btn-group-md" role="group" aria-label="..." style="margin-top: 3.5vh;">';
+		html += '<label for="step2" id="continue-step2" class="continue">';
+		html += '<div class="btn btn-default btn-success btn-md">Continue</div>';
+		html += '</label>';
+		html += '</div>	';//class btn-group
+		html += '</div>	';//card-body
+		html += '</div>	';//card
+		html += '</div>	';//input-group
+		html += '</div>	';//part1
+		html += '<div id="part2" class="form-group">';
+		html += '<div class="input-group">';
+		html += '<div class="card" style ="min-width: 50%; min-height: 30vh; margin-left: 25%; margin-top: 8%">	';
+		html += '<div class="card-body">';
+		html += '<h6 class="card-title" id="intervalTypeTitle" style="margin-top: 1.5vh;"></h6>	';
+		html += '<select class= "form-control" id="PMIntervalType" style="margin-top: 5vh;">';
+		html +='<option value="1">Distance</option>';
+		html +='<option value="2">Days</option>';
+		html +='</select><br>';
+		html +='<div class="btn-group btn-group-md btn-group-justified" role="group" aria-label="..." style="margin-top: 3.5vh;">';
+		html +='<label for="step2" id="back-step2" class="back">';
+		html +='<div class="btn btn-default btn-primary btn-md" role="button">Back</div>';
+		html += '</label>';
+		html += '<label for="step3" id="continue-step3" class="continue">';
+		html += '<div class="btn btn-default btn-success btn-md" role="button">Continue</div>';
+		html += '</label>';
+		html += '</div>';//class btn-group
+		html += '</div>';//card-body
+		html += '</div>';//card
+		html += '</div>';//input-group
+		html += '</div>';//part2
+		html += '<div id="part3" class="form-group">';
+		html += '<div class="input-group">'; 
+		html += '<div class="card" style ="margin-left: 6.5%">';
+		html += '<div class="card-body">'; 
+		html += '<h6 class="card-title" id="intervalSetupTitle"></h6>';
+		html += '<div class = "row" style="margin-left: 0.6vw; margin-top: 4vh;" id="whenLimit"> </div>'; 
+		html += '<div class = "row" style="margin-left: 0.6vw;  margin-top: 3vh;"id="whenComingDue"> </div><br>';
+		html += '<div class="btn-group btn-group-md btn-group-justified" role="group" aria-label="...">'; 
+		html += '<label for="step3" id="back-step3" class="back">';
+		html += '<div class="btn btn-default btn-primary btn-md" role="button">Back</div>'; 
+		html += '</label>';
+		html += '<label for="step4" id="continue-step4" class="continue">'; 
+		html += '<div class="btn btn-default btn-success btn-md" role="button">Continue</div>'; 
+		html += '</label>'; 
+		html += '</div>	';//class btn-group
+		html += '</div>	';//card-body
+		html += '</div>	';//card
+		html += '</div>	';//input-group
+		html += '</div>	';//part3
+		html += '<div id="part4" class="form-group">';
+		html += '<div class = "input-group">';
+		html += '<div class="card" style ="margin-left: 12%;">';
+		html += '<div class="card-body">';
+		html += '<h6 class="card-title">Alert Recipients</h6>';
+		html += '<textarea id="messageEmails" class="form-control" placeholder="Enter email addresses"></textarea><br>';
+		html += '<div class="btn-group btn-group-md" role="group" aria-label="...">';
+		html += '<label for="step4" id="back-step4" class="back">';
+		html += '<div class="btn btn-default btn-primary btn-md">Back</div>';
+		html += '</label>';
+		html +='<label class="continue">';
+		html +='<button type="submit" class="btn btn-default btn-success btn-md">Save</button>';
+		html += '</label>';
+		html += '</div>	';//class btn-group
+		html += '</div>	';//card-body
+		html += '</div>	';//card
+		html += '</div>	';//input-group
+		html += '</div>	';//part4
+
+		html += '</form>';
+		html += '</div>';//modal-body
+		html += '</div>';//modal-content
+		html += '</div>';//modal-dialog
+		html += '</div>';//modal
+
+		$('#particularVehicle').append(html);//$('body').append(html);
+		
+		$("#PMModal").modal();
+		$("#PMModal").modal('show');
+
+		$('#PMModal').on('hidden.bs.modal', function (e) {
+			$(this).remove();
+		});
+
+		var PMTaskName = document.querySelector("#PMTask");
+		var intervalTypeNumber = document.querySelector("#PMIntervalType");
+		
+		var intervalTypeTitle = document.querySelector("#intervalTypeTitle");
+		var intervalSetupTitle = document.querySelector("#intervalSetupTitle");
+		
+		var rowwhenLimit = document.querySelector("#whenLimit");
+		var rowwhenComingDue = document.querySelector("#whenComingDue");
+	
+		document.querySelector("#multiForm").addEventListener("submit", function(event){
+			event.preventDefault();
+			event.stopPropagation();
+
+			let taskName, taskMetric, lastService;
+
+			//alert("My "+intervalTypeNumber.value);
+			if(intervalTypeNumber.value == 1){ //Distance
+				taskName = document.querySelector('#PMTask').value;
+				taskMetric = "Distance";
+				if($('#useLastOdometer').value==1){
+					lastService = 0; //flag for knowing when user wants to use current odometer
+				}
+				else
+					lastService = document.querySelector('#lastMileageService').value;	
+				}
+			else{
+				taskName =  document.querySelector('#PMTask').value;
+				taskMetric = "Days";
+				lastService = document.querySelector('#lastDateService').value;
+			}
+			
+			/*alert(task);
+			alert(vin);
+			alert(document.querySelector('#interval').value);
+			alert(lastService);*/
+
+			socket.emit("insertPMTask",{taskName: taskName,
+				taskMetric: taskMetric,
+				lastService: lastService,
+				interval: document.querySelector('#interval').value,
+				recipients: document.querySelector('#messageEmails').value,
+				vin: vin
+			});
+			$('#PMModal').modal('hide');
+			
+		});
+		document.querySelector("#continue-step2").addEventListener("click", function(event){
+			intervalTypeTitle.innerHTML = PMTaskName.value + " Interval";
+			
+		});
+		document.querySelector("#continue-step3").addEventListener("click", function(event){
+			intervalSetupTitle.innerHTML = PMTaskName.value + " Interval Setup";
+			if(intervalTypeNumber.value == 1){ //Distance
+				let html = '<input type="number" id="lastMileageService" name="lastMileageService" min = "1" required/>';
+				html += '<label for="lastMileageService"  style="margin-left: 1.5vw; margin-top: 1.2vh;" id="lastMileageServiceLabel"></label>';
+
+				html += '<div class = "row" style="margin-left: 2vw; margin-top: 1.5vh;">';
+				html += '<input type="checkbox" id="useLastOdometer" class ="form-check-input" value = "0" />';
+				html += '<label for = "useLastOdometer" class="form-check-label">Use current Odometer</label>';
+				html +='</div>';
+
+				rowwhenLimit.innerHTML = html;
+				
+				let html2 = '<input type="number" id="interval" class="form-control" maxlength = "10" min="1" required/>';
+				html2 += '<label for="interval" style="margin-left: 1.5vw; margin-top: 1.2vh;">Enter interval in Miles</label>';
+				rowwhenComingDue.innerHTML = html2;
+				
+				document.querySelector("#lastMileageServiceLabel").innerHTML = "Enter last "+ PMTaskName.value + " service mileage";
+			}
+			else{ //Days
+				let html = '<input type="date" id="lastDateService" name="lastDateService" required/>';
+				html += '<label for="lastDateService"  style="margin-left: 1.5vw; margin-top: 1.2vh;" id="lastDateServiceLabel"></label>';
+				rowwhenLimit.innerHTML = html;
+				
+				document.querySelector("#lastDateService").valueAsDate = new Date();//Set default to actual date after is added
+				
+				let html2 = '<input type="number" id="interval" class="form-control" maxlength = "10" min="1" required/>';
+				html2 += '<label for="interval" style="margin-left: 1.5vw; margin-top: 1.2vh;">Enter interval in days</label>';
+				rowwhenComingDue.innerHTML = html2;
+				
+				document.querySelector("#lastDateServiceLabel").innerHTML = "Enter last "+ PMTaskName.value + " service date";
+			}
+
+			$('#useLastOdometer').on('change', function () { //Assign 0 if checkbox is unchecked or 1 if it's checked 
+				this.value = this.checked ? 1 : 0;
+				//console.log(this.value);
+				if(this.value == 1)
+					$('#lastMileageService').prop('disabled', true);
+				else
+					$('#lastMileageService').prop('disabled',false);		
+			 }).change();
+
+		});		
+	}
+	socket.on("defReportSubmitted", function(data) { 
+		//alert("New deficiency report submitted for VIN: " + data.vin );
+		//alert("Here!!!");
+		doSingleAlert(data.vin, "Deficiency Report Submitted");
+		sendEmail(data.row[0].email, "Deficiency Report Submitted", data.comments, 0);
+	});   
+
+	socket.on("defReportCompleted", function(data){
+		//alert("Deficiency report completed for VIN: " + data.vin );
+		doSingleAlert(data.vin, "Deficiency Report Completed");
+		sendEmail(data.row[0].email, "Deficiency Report Completed", data.techNotes, 1);
+	});
+
+	socket.on("refreshVehicleSummaryRequest", function(data){ //Refresh page with data from updated tables
+		//alert("refresh view for "+data.vin);
+		socket.emit("vehicleSummaryRequest", {vin: data.vin});
+	});
+
+	function doSingleAlert(vin, type){
+		let html = '<div class="alert alert-warning alert-dismissible fade show" id = "singleAlert" role="alert">'; 
+		html += '<h4 class="alert-heading">'+type+'</h4><strong><hr></strong>';
+		html += 'You should check in on the VIN below:<br><strong>'+vin+'</strong>';
+		html += '<button type="button" class="close" data-dismiss="alert" aria-label="Close">';
+		html += '<span aria-hidden="true">&times;</span>';
+		html += '</button>';
+		html += '</div>';
+		$('body').append(html);
+		$('#singleAlert').show();
+	
+	}
+
+	document.querySelector("#createPMTask").addEventListener("click", function(event) {//Launch Modal for inserting new PM Task table
+		event.preventDefault(); 
+		event.stopPropagation();
+		//alert(document.querySelector(".vSummaryInfo").innerHTML.substring(5,22));//Getting respective VIN from square
+		
+		doPMModal(document.querySelector(".vSummaryInfo").innerHTML.substring(5,22));
+	});
+
+	function sendEmail(to, sub, mess, type){
+		$.ajax({
+				method: 'post',
+				//url: 'C:\Users\lucho\Documents\Projects\SocketAlert1ht\public\sendSimple.php',
+				//url: 'sendSimple.php',
+				url: 'http://localhost:8081/sendEmail.php',
+				dataType: "json",
+			
+				data: {to: to, subject: sub, message: mess, type: type},
+				  
+				success: function(response) {
+					alert(response);
+				}
+			});
+	}
+
+	function sendEmails2(to, sub, mess, remaining){
+		$.ajax({
+				method: 'post',
+				//url: 'C:\Users\lucho\Documents\Projects\SocketAlert1ht\public\sendSimple.php',
+				//url: 'sendSimple.php',
+				url: 'http://localhost:8081/sendEmails2.php',
+				dataType: "json",
+			
+				data: {to: to, subject: sub, vin: mess, remaining: remaining},
+				  
+				success: function(response) {
+					alert(response);
+				}
+		});
+	}
+
+	function doModal(heading, description, vin, done, comments) {
+			let html =  '<div id="reportModal" class="modal fade">';
+			html += '<div class="modal-dialog modal-dialog-centered" role="document">';
+			html += '<div class="modal-content">';
+			html += '<div class="modal-header">';
+			html += '<h4 class="modal-title">Deficiency Report ID: '+heading+'</h4>'
+			html += '<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>';
+			html += '</div>';// modal-header
+			html += '<div class="modal-body">';
+			html += '<form id="modalForm">';
+			html += '<div class="form-group">';
+			html += '<label for="customerComment">Customer comments</label>';
+			html += '<textarea class="form-control" id="customerComment" rows="4" disabled>'+description+'</textarea>';
+			html += '</div>';//form-group
+			html += '<div class="form-group">';
+			html += '<label for="techNotes">Technician notes</label>';
+			html +='<textarea class="form-control" id="techNotes" rows="4" required>'+comments+'</textarea>';
+			html += '</div>';//form-group
+			html += '<div class="form-check">';
+			html += '<input type="checkbox" class="form-check-input" id="completed" value = "1" checked="checked"/>';
+			html += '<label for = "completed" class="form-check-label">Complete</label>';
+			html += '</div>';//form-group
+			html += '</form>';
+			html += '</div>';// modal-body
+			html += '<div class="modal-footer">';
+			html += '<button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>';
+			html += '<button type="submit" class="btn btn-primary" id ="techSubmit" form="modalForm">Submit</button>';
+			html += '</div>';  // footer
+			html += '</div>';  // content
+			html += '</div>';  // dialog
+			html += '</div>';  // modalWindow
+
+			$('#particularVehicle').append(html);//$('body').append(html);
+			if(done)
+				$("#techNotes").attr('disabled','disabled');
+			
+			$("#reportModal").modal();
+			$("#reportModal").modal('show');
+
+			$('#reportModal').on('hidden.bs.modal', function (e) {
+				$(this).remove();
+			});
+
+			$('#completed').on('change', function () { //Assign 0 if checkbox is unchecked or 1 if it's checked 
+				this.value = this.checked ? 1 : 0;
+				if(this.value == 0)
+					//$("#techNotes").html(comments);
+					$("#techNotes").removeAttr('disabled');			
+				//console.log(this.value);
+			 }).change();
+
+			document.querySelector('#modalForm').addEventListener("submit", function(event) {  
+				event.preventDefault(); //without this, it closes after submission but goes back to home
+				event.stopPropagation();
+				//alert(customerComment.value);
+				//alert(techNotes.value);		
+				//alert(document.querySelector("#completed").value);
+				socket.emit("finalDefReport",{techNotes: techNotes.value, done: document.querySelector("#completed").value, id: heading, vin: vin});//id for inserting in data base, vin for refreshing
+
+				$('#reportModal').modal('hide');
+			});   
+	}
+
+	socket.on("editPMTaskInfo", function(data){
+		//alert("Aca");
+		 do2Modal(data.row[0].taskName, data.row[0].taskMetric, data.row[0].emailList, data.row[0].VIN, data.row[0].taskID);
+	});
+
+	function do2Modal(taskName, metric, recipients, vin, taskID){ 
+		let html = '<div id="my2Modal" class="modal fade">';
+		html += '<div class="modal-dialog modal-dialog-centered" role="document" style="min-width: 30vw">'; 
+		html += '<div class="modal-content">';
+		html += '<div class="modal-header">';
+		html += '<h4 class="modal-title">Edit PM Task</h4>';
+		html += '<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>';
+		html += '</div>';	//modal-header
+		html += '<div class="modal-body">';
+		html += '<form role="form" id="twoForm">';
+		html += '<input id="stepo2" type="checkbox"/>';
+		html += '<div id="parte1" class="form-group" active>';
+		html += '<div class="input-group">';
+		html += '<div class="card" style ="margin-left:6.5%">';
+		html += '<div class="card-body">';
+		html += '<h6 class="card-title" style="margin-top: 1.5vh;"> Edit '+taskName+'</h6>';
+		html += '<div class = "row" style="margin-left: 0.6vw;  margin-top: 4vh;">';
+
+		html += '<input type="number" id="newInterval" class="form-control" maxlength = "10" min="1" required/>';
+		html += '<label for="interval" style="margin-left: 1.5vw; margin-top: 1.2vh;">Enter interval in '+metric+'</label>';
+		html += '</div><br>';
+
+		html += '<div class="btn-group btn-group-md" role="group" aria-label="..." style="margin-top: 3.5vh;">';
+		html += '<label for="stepo2" id="continue-stepo2" class="continue">';
+		html += '<div class="btn btn-default btn-success btn-md">Continue</div>';
+		html += '</label>';
+
+		html += '</div>	';//class btn-group
+		html += '</div>	';//card-body
+		html += '</div>	';//card
+		html += '</div>	';//input-group
+		html += '</div>	';//part1
+
+		html += '<div id="parte2" class="form-group">';
+		html += '<div class = "input-group">';
+		html += '<div class="card" style ="margin-left: 12%;">';
+		html += '<div class="card-body">';
+		html += '<h6 class="card-title">Alert Recipients</h6>';
+		html += '<textarea id="editRecipients" class="form-control">'+recipients+'</textarea><br>';
+		html += '<div class="btn-group btn-group-md" role="group" aria-label="...">';
+		html += '<label for="stepo2" id="back-stepo2" class="back">';
+		html += '<div class="btn btn-default btn-primary btn-md">Back</div>';
+		html += '</label>';
+		html +='<label class="continue">';
+		html +='<button type="submit" class="btn btn-default btn-success btn-md">Update</button>';
+		html += '</label>';
+		html += '</div>	';//class btn-group
+		html += '</div>	';//card-body
+		html += '</div>	';//card
+		html += '</div>	';//input-group
+		html += '</div>	';//part4
+
+		html += '</form>';
+		html += '</div>';//modal-body
+		html += '</div>';//modal-content
+		html += '</div>';//modal-dialog
+		html += '</div>';//modal
+
+		$('#particularVehicle').append(html);//$('body').append(html);
+		
+		$("#my2Modal").modal();
+		$("#my2Modal").modal('show');
+
+		$('#my2Modal').on('hidden.bs.modal', function (e) {
+			$(this).remove();
+		});
+
+		document.querySelector('#twoForm').addEventListener("submit", function(event) {  
+				event.preventDefault(); //without this, it closes after submission but goes back to home
+				event.stopPropagation();
+				//alert(customerComment.value);
+				//alert(techNotes.value);		
+				//alert(document.querySelector("#completed").value);
+				socket.emit("PMTaskUpdate", {newInterval: document.querySelector("#newInterval").value, recipients: document.querySelector("#editRecipients").value, vin: vin, taskID: taskID});//id for inserting in data base, vin for refreshing
+
+				$('#my2Modal').modal('hide');
+		});
+
+	}
+
+    </script>
+  </body>
+</html>

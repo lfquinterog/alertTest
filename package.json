@@ -1,0 +1,22 @@
+{
+  "name": "socketIOAlert",
+  "version": "0.0.1",
+  "description": "Alert App using socketIO, Node and Mysql",
+  "main": "alertApp.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Luis Quintero",
+  "license": "MIT",
+  "dependencies": {
+    "bootstrap": "^4.4.1",
+    "express": "^4.17.1",
+    "express-session": "^1.17.0",
+    "git": "^0.1.5",
+    "jquery": "^3.4.1",
+    "mysql": "^2.18.1",
+    "path": "^0.12.7",
+    "popper.js": "^1.16.1",
+    "socket.io": "^2.3.0"
+  }
+}

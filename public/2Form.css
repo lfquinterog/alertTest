@@ -1,0 +1,71 @@
+#editRecipients {
+    min-height: 18vh;
+	min-width: 18vw;
+ }
+  
+/*.card-body{
+		text-align: center;
+		align-items:center;
+        justify-content:space-between; 
+	
+}*/
+  .btn-group {
+    width: 90%;
+    margin: 0 auto 10px auto;
+  }
+  .back {
+    float: left;
+  }
+  .continue {
+    float: right;
+  }
+
+
+/* Multi-Part CSS, hide checkbox for transitioning */
+#stepo2{
+  position: absolute;
+  /* Position the checkbox in upper left corner */
+  opacity: 0;
+}
+
+
+#newInterval{
+	max-width:10.5vw;
+	min-height:5.6vh;
+	
+}	
+
+/* Styling Parts */
+#parte1,
+#parte2 {
+  z-index: 2;
+  display: block;
+  height: auto;
+  opacity: 1;
+  transition: opacity 1s ease-in-out;
+}
+
+/* Hidden Parts */
+#parte2 {
+  opacity: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* Show Step 2 & Hide Step 1 */
+#stepo2:checked ~ #parte2 {
+  opacity: 1;
+  height: auto;
+}
+#stepo2:checked ~ #parte1 {
+  opacity: 0;
+  height: 0;
+  display: none;
+}
+
+
+
+
+
+
+

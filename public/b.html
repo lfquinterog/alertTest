@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+	<html lang="en">
+		<head>
+			<meta charset="UTF-8">
+			<meta name="viewport" content="width=device-width, initial-scale=1"> 
+			<meta http-equiv="X-UA-Compatible">
+			<title>Left tabs Test </title>
+			
+		
+			<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+
+			<link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+
+		<!--	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+			<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+			<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>  -->
+			
+			<!--<script src="//code.jquery.com/jquery-1.11.1.min.js"></script> -->
+	
+			<link rel="stylesheet" href="b.css">
+		</head>
+
+<body>
+
+	<div class="container-fluid">
+		<div class="row">
+			<div class="col-md-8">
+				<h1>Vertical Nav Tabs</h1>
+			</div>	
+			<hr>
+			<div class="col-md-4">
+				<div class="dropdown">
+					<button type="button" class="btn btn-success btn-circle btn-xl" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fa fa-user"></i></button>
+					<div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+					  <a class="dropdown-item" href="#">Action</a>
+					  <a class="dropdown-item-text" href="#">Text Link</a>
+		  			<span class="dropdown-item-text">Just Text</span>
+					</div>
+				  </div>	
+			</div>		
+		</div>
+
+	
+		<div class="row">
+			<div class="col-md-2 mb-3"> <!-- mb sets margin-bottom space to 3   mb-3 -->
+				<ul class="nav nav-pills flex-column" id="myTab" role="tablist"> 
+				<!--<class = "nav-pills" provides tab like functionality and class = "flex-column" provides vertical alignment> -->
+						<li class="nav-item">
+							<a class="nav-link active" id="home-tab" data-toggle="tab" href="#home" role="tab" aria-controls="home" aria-selected="true">
+								<i class="fa fa-home fa-fw"></i>Home
+							</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" id="profile-tab" data-toggle="tab" href="#profile" role="tab" aria-controls="profile" aria-selected="false">
+								<i class="fa fa-truck fa-fw"></i>Vehicle List
+							</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" id="contact-tab" data-toggle="tab" href="#contact" role="tab" aria-controls="contact" aria-selected="false">
+							<i class = "fa fa-bug fa-fw"></i>
+							Report Deficiency
+							</a>
+						</li>
+				</ul>
+			</div>
+		<!-- /.col-md-4 -->
+			<div class="col-md-10">
+				<div class="tab-content" id="myTabContent">
+				<!-- <class = "tab-pane fade " id's listed have to match the href = "of the respcetive links"> -->
+					<div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
+						<h2>Home</h2>
+						<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Neque, eveniet earum. Sed accusantium eligendi molestiae quo hic velit nobis et, tempora placeat ratione rem blanditiis voluptates vel ipsam? Facilis, earum!</p>
+					</div>
+					<div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab">
+						<h2>Profile</h2>
+							<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Neque, eveniet earum. Sed accusantium eligendi molestiae quo hic velit nobis et, tempora placeat ratione rem blanditiis voluptates vel ipsam? Facilis, earum!</p>
+					</div>
+					<div class="tab-pane fade" id="contact" role="tabpanel" aria-labelledby="contact-tab">
+						<h2>Contact</h2>
+						<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Neque, eveniet earum. Sed accusantium eligendi molestiae quo hic velit nobis et, tempora placeat ratione rem blanditiis voluptates vel ipsam? Facilis, earum!</p>
+					</div>
+				</div>
+			</div>
+    	<!-- /.col-md-8 -->
+  		</div>
+ 
+</div>
+<!-- /.container -->
+
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+			
+			<!-- <script src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.0/js/bootstrap.min.js"></script> -->
+	<script src="/socket.io/socket.io.js"></script>
+	
+	<script>
+		var socket = io.connect('http://localhost:3001', {'reconnection': true, 'reconnectionDelay': 3000, 'reconnectionAttempts': 10});
+		//socket.socket.connect();
+
+		var homeTab = document.querySelector("#home-tab");
+      	var profileTab = document.querySelector("#profile-tab");
+		var messageBox = document.querySelector("#messageBox");
+
+		var userIcon = document.querySelector("#dropdownMenuButton");
+		  
+
+
+		profileTab.addEventListener("click", function(e) {
+        	e.preventDefault();
+        	socket.emit("test", function(){});
+		});
+		
+		userIcon.addEventListener("click", function(e) {
+        	e.preventDefault();
+        	socket.emit("inf", function(){});
+		});
+
+
+		window.onbeforeunload = function(e) { 
+			socket.emit("refresh/back",  function() {});
+			e.preventDefault(); // Cancel the event	
+			e.returnValue = ''; // Chrome requires returnValue to be set
+			return ''; //Doesn't show custom messages
+			
+		};  
+
+		socket.on("tester", function(data) {
+			
+				alert("Welcome " + data.user);
+				console.log("bla2");
+		
+
+			
+		});
+
+		socket.on("testerb", function(data) {
+			
+				alert("Welcome " + data.user);
+				
+		
+			
+		});	
+
+
+			
+		
+
+		socket.on("testerc", function(data) {
+			alert("Welcome " + data.des);
+		});
+
+
+
+		socket.on('error', function(){ //Reconnect to server when an error occurs 
+			socket.socket.connect();
+		});
+
+
+
+	
+	
+	
+	</script>
+
+
+			
+</body>
+</html>
